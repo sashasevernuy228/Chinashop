@@ -1,6 +1,11 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://ae-pic-a1.aliexpress-media.com" crossorigin>
+<link rel="preconnect" href="https://ir-14.ozone.ru" crossorigin>
+<link rel="preconnect" href="https://st.aestatic.net" crossorigin>
+<link rel="preconnect" href="https://avatars.mds.yandex.net" crossorigin>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ЧайнаШоп — подборка интересных находок</title>
@@ -1587,7 +1592,7 @@ function reviewCount(p){
    КАРТИНКИ
    ===================================================================== */
 function imgTag(p){
-  return p.img ? `<img src="${p.img}" alt="${esc(p.t)}" loading="lazy" onerror="this.remove()">` : '';
+  return p.img ? `<img src="${p.img}" alt="${esc(p.t)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : '';
 }
 
 /* =====================================================================
@@ -2240,7 +2245,7 @@ function renderProductPage(id){
     <div class="product-page">
       <div class="product-media-col">
         <div class="product-img" style="background:linear-gradient(135deg,${p.bg[0]},${p.bg[1]})">
-          ${curImg ? `<img id="pMainImg" src="${curImg}" alt="${esc(p.t)}" loading="lazy" onerror="this.remove()">` : ''}
+          ${curImg ? `<img id="pMainImg" src="${curImg}" alt="${esc(p.t)}" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}
           <span class="big-emoji">${productIcon(p,120)}</span>
           <span class="pbadge" id="pDiscBadge" style="${disc>0?'':'display:none'}">${disc>0?`−${disc}%`:''}</span>
           <button type="button" class="gallery-arrow prev" id="gPrev" aria-label="Предыдущее фото" style="${galleryItems.length>1?'':'display:none'}">‹</button>
@@ -2248,7 +2253,7 @@ function renderProductPage(id){
           <span class="gallery-counter" id="gCounter" style="${galleryItems.length>1?'':'display:none'}">1 / ${galleryItems.length}</span>
         </div>
         <div class="product-thumbs" id="pThumbs" style="${galleryItems.length>1?'':'display:none'}">
-          ${galleryItems.map((g,idx)=>`<button type="button" class="p-thumb ${idx===0?'active':''}" data-idx="${idx}" ${g.color?`data-color="${esc(g.color)}"`:''} title="${esc(g.label||('Фото '+(idx+1)))}"><img src="${g.img}" alt="${esc(g.label||p.t)}">${g.label?`<span>${esc(g.label)}</span>`:''}</button>`).join('')}
+          ${galleryItems.map((g,idx)=>`<button type="button" class="p-thumb ${idx===0?'active':''}" data-idx="${idx}" ${g.color?`data-color="${esc(g.color)}"`:''} title="${esc(g.label||('Фото '+(idx+1)))}"><img src="${g.img}" alt="${esc(g.label||p.t)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">${g.label?`<span>${esc(g.label)}</span>`:''}</button>`).join('')}
         </div>
       </div>
       <div class="product-details">
@@ -2384,7 +2389,7 @@ function renderProductPage(id){
     if(gc){ gc.style.display = show ? '' : 'none'; gc.textContent = '1 / ' + galleryItems.length; }
     if(th){
       th.style.display = show ? '' : 'none';
-      th.innerHTML = galleryItems.map((g,idx)=>`<button type="button" class="p-thumb ${idx===activePhotoIdx?'active':''}" data-idx="${idx}" ${g.color?`data-color="${esc(g.color)}"`:''} title="${esc(g.label||('Фото '+(idx+1)))}"><img src="${g.img}" alt="${esc(g.label||p.t)}">${g.label?`<span>${esc(g.label)}</span>`:''}</button>`).join('');
+      th.innerHTML = galleryItems.map((g,idx)=>`<button type="button" class="p-thumb ${idx===activePhotoIdx?'active':''}" data-idx="${idx}" ${g.color?`data-color="${esc(g.color)}"`:''} title="${esc(g.label||('Фото '+(idx+1)))}"><img src="${g.img}" alt="${esc(g.label||p.t)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">${g.label?`<span>${esc(g.label)}</span>`:''}</button>`).join('');
     }
   }
   function selectColor(colorName){
@@ -3502,7 +3507,7 @@ function renderAdminPage(){
               ${list.map(p => {
                 const c = catById(p.cat);
                 return `<tr>
-                  <td><img class="adm-thumb" src="${esc(p.img||'')}" alt="" onerror="this.style.opacity='0.2'"></td>
+                  <td><img class="adm-thumb" src="${esc(p.img||'')}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'"></td>
                   <td style="max-width:260px"><b>${esc(p.t)}</b><br><small style="color:#7c8880">${esc(p.id)}</small></td>
                   <td>${c ? esc(c.name) : esc(p.cat)}</td>
                   <td><b>${fmt(p.price)}</b></td>
